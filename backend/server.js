@@ -1,3 +1,6 @@
+import dns from 'node:dns';
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 import dotenv from "dotenv";
 dotenv.config();
 
@@ -38,18 +41,6 @@ app.use(cors(corsOptions));
 app.use(express.json());
 
 // --------- MongoDB Connection ---------
-const MONGODB_URI = process.env.MONGODB_URI || 
-  "mongodb+srv://sample_user_1:darshan123@tourismapp.lxpc4az.mongodb.net/tourismApp?retryWrites=true&w=majority";
-
-// Simplified connection without migrations for stable deployment
-mongoose.connect(MONGODB_URI)
-  .then(() => {
-    console.log("Connected to MongoDB successfully!");
-  })
-  .catch(err => {
-    console.error("MongoDB connection error:", err);
-  });
-
 // --------- Routes ---------
 app.get("/", (req, res) => {
   res.json({ 
@@ -88,7 +79,22 @@ app.use((error, req, res, next) => {
 });
 
 // --------- Start Server ---------
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-  console.log(`Health check available at /health`);
+async function startServer() {
+  if (!process.env.MONGODB_URI) {
+    throw new Error("MONGODB_URI environment variable is required");
+  }
+
+  await mongoose.connect(process.env.MONGODB_URI);
+  console.log("Connected to MongoDB successfully!");
+
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+    console.log(`Health check available at /health`);
+  });
+}
+
+startServer().catch(async (err) => {
+  console.error("Server startup failed:", err);
+  await mongoose.disconnect();
+  process.exitCode = 1;
 });

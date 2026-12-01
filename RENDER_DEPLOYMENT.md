@@ -42,10 +42,12 @@ This is because your backend is a server application, not a static site that nee
 In Render Dashboard → Environment tab, add these variables:
 
 ```
-MONGODB_URI=mongodb+srv://sample_user_1:darshan123@tourismapp.lxpc4az.mongodb.net/?retryWrites=true&w=majority&appName=TourismApp
-GOOGLE_API_KEY=AIzaSyDAbmTK8e8_xjT_rpUucrgovIuzDm19S_g
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>/<database>
+GOOGLE_API_KEY=your-google-api-key
 NODE_ENV=production
 ```
+
+Use your own credentials in Render's environment settings. Do not commit credentials to the repository.
 
 #### **4. Deploy Backend**
 - Click **"Create Web Service"**
