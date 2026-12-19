@@ -10,7 +10,7 @@ import NotFound from "./pages/NotFound";
 import Analytics from "./pages/Analytics";
 import Feedback from "./pages/Feedback";
 import Marketplace from "./components/Marketplace";
-import TransportTracker from "./components/TransportTracker";
+import Transport from "./pages/Transport";
 import DestinationDetail from "./components/DestinationDetail";
 import ARVR from "./pages/ARVR";
 
@@ -31,7 +31,7 @@ const App = () => (
               <Route path="/destinations/:id" element={<DestinationDetail />} />
               <Route path="/feedback" element={<Feedback />} />
               <Route path="/marketplace" element={<Marketplace />} />
-              <Route path="/transport" element={<TransportTracker />} />
+              <Route path="/transport" element={<Transport />} />
               <Route path="/arvr" element={<ARVR />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
