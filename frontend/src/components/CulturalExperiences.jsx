@@ -110,7 +110,7 @@ const CulturalExperiences = () => {
                   </ul>
                 </div>
 
-                <Button variant="outline" className="w-full border-secondary-foreground/30 hover:bg-secondary-foreground/10">
+                <Button variant="outline" className="w-full bg-transparent text-secondary-foreground border-secondary-foreground/30 hover:bg-secondary-foreground/10 hover:text-secondary-foreground">
                   <Users className="h-4 w-4 mr-2" />
                   Book Experience
                 </Button>
