@@ -7,8 +7,8 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { CartProvider } from "@/contexts/CartContext";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
-import AnalyticsDashboard from "./components/AnalyticsDashboard";
-import FeedbackSystem from "./components/FeedbackSystem";
+import Analytics from "./pages/Analytics";
+import Feedback from "./pages/Feedback";
 import Marketplace from "./components/Marketplace";
 import TransportTracker from "./components/TransportTracker";
 import DestinationDetail from "./components/DestinationDetail";
@@ -27,9 +27,9 @@ const App = () => (
           <BrowserRouter>
             <Routes>
               <Route path="/" element={<Index />} />
-              <Route path="/analytics" element={<AnalyticsDashboard />} />
+              <Route path="/analytics" element={<Analytics />} />
               <Route path="/destinations/:id" element={<DestinationDetail />} />
-              <Route path="/feedback" element={<FeedbackSystem targetType="spot" targetId={null} />} />
+              <Route path="/feedback" element={<Feedback />} />
               <Route path="/marketplace" element={<Marketplace />} />
               <Route path="/transport" element={<TransportTracker />} />
               <Route path="/arvr" element={<ARVR />} />
